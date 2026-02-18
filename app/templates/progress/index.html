@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - AI Study Planner{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Study Progress</h1>
+        <a href="{{ url_for('export.export_pdf') }}" class="btn btn-primary" download>📄 Export PDF</a>
+    </div>
+
+    <div class="progress-overview">
+        <div class="card">
+            <h2>Overall Progress</h2>
+            <div id="overview-stats" class="stats-grid">
+                <!-- Loaded by JS -->
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h2>Subject-wise Progress</h2>
+            <canvas id="subject-chart"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>Study Time Timeline</h2>
+            <canvas id="timeline-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Log Study Session</h2>
+        <form id="session-form" onsubmit="logSession(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Subject *</label>
+                    <select id="session-subject" required>
+                        <option value="">Select a subject</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="session-date" required value="{{ date.today().isoformat() }}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Start Time *</label>
+                    <input type="time" id="session-start" required>
+                </div>
+                <div class="form-group">
+                    <label>End Time *</label>
+                    <input type="time" id="session-end" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea id="session-notes" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Log Session</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/progress.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Timetable - AI Study Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Study Timetable</h1>
+        <div>
+            <button class="btn btn-secondary" onclick="showGenerateModal()">🤖 Generate AI Timetable</button>
+            <button class="btn btn-primary" onclick="saveTimetable()">Save Timetable</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div id="timetable-container" class="timetable-container">
+            <!-- Timetable will be rendered here -->
+        </div>
+    </div>
+</div>
+
+<!-- Generate AI Timetable Modal -->
+<div id="generate-modal" class="modal">
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2>Generate AI Timetable</h2>
+            <button class="modal-close" onclick="closeModal('generate-modal')">×</button>
+        </div>
+        <form id="generate-form" onsubmit="generateTimetable(event)">
+            <div class="form-group">
+                <label>Session Duration (minutes)</label>
+                <input type="number" id="session-duration" value="90" min="30" max="180" step="15">
+            </div>
+            <div class="form-group">
+                <label>Break Duration (minutes)</label>
+                <input type="number" id="break-duration" value="15" min="5" max="60" step="5">
+            </div>
+            <h3>Available Hours</h3>
+            <div id="available-hours" class="available-hours-grid">
+                <!-- Will be populated by JS -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal('generate-modal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Generate Timetable</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/timetable.js') }}"></script>
+{% endblock %}

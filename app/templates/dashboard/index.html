@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Study Planner{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Dashboard</h1>
+        <div class="view-tabs">
+            <button class="tab-btn active" data-view="daily">Daily</button>
+            <button class="tab-btn" data-view="weekly">Weekly</button>
+            <button class="tab-btn" data-view="monthly">Monthly</button>
+        </div>
+    </div>
+
+    <!-- Daily View -->
+    <div id="daily-view" class="view-content active">
+        <div class="date-selector">
+            <button id="prev-day" class="btn-icon">←</button>
+            <input type="date" id="selected-date" value="{{ date.today().isoformat() }}">
+            <button id="next-day" class="btn-icon">→</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>Today's Schedule</h2>
+                <div id="daily-sessions" class="sessions-list"></div>
+            </div>
+
+            <div class="card">
+                <h2>Planned Timetable</h2>
+                <div id="daily-timetable" class="timetable-list"></div>
+            </div>
+
+            <div class="card">
+                <h2>Upcoming Deadlines</h2>
+                <div id="upcoming-deadlines" class="deadlines-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weekly View -->
+    <div id="weekly-view" class="view-content">
+        <div class="week-selector">
+            <button id="prev-week" class="btn-icon">←</button>
+            <span id="week-range"></span>
+            <button id="next-week" class="btn-icon">→</button>
+        </div>
+
+        <div class="card">
+            <h2>Weekly Study Time</h2>
+            <canvas id="weekly-chart"></canvas>
+        </div>
+    </div>
+
+    <!-- Monthly View -->
+    <div id="monthly-view" class="view-content">
+        <div class="month-selector">
+            <button id="prev-month" class="btn-icon">←</button>
+            <span id="month-name"></span>
+            <button id="next-month" class="btn-icon">→</button>
+        </div>
+
+        <div class="card">
+            <h2>Monthly Study Distribution</h2>
+            <canvas id="monthly-chart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
